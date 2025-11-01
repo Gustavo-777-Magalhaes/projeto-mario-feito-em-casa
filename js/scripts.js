@@ -6,6 +6,16 @@ const clouds = document.querySelector('.clouds')
 
 const restartButton = document.querySelector('.restart-button')
 
+const scoreElement = document.querySelector('.game-score')
+
+let score = 0;
+let pipeCounted = false;
+
+const updateScore = () => {
+    score += 1;
+
+    scoreElement.textContent = `Ponots: ${score}`;
+} 
 
 const jump = () => {
     mario.classList.add('jump');
@@ -39,6 +49,16 @@ const loop = setInterval(()=>{
         restartButton.classList.add('show');
 
         clearInterval(loop)
+
+        pipeCounted = false
+
+    } else {
+        if (pipePosition <- 70 && !pipeCounted){
+            updateScore();
+            pipeCounted = true;
+        } else if (pipePosition > 700) {
+            pipeCounted = false
+        }
     }
 
     restartButton.addEventListener('click', () => {
